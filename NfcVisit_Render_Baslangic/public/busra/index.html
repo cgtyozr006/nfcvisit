@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b202b"><title>Büşra'ya, Sevgiyle ❤️</title>
+<meta name="description" content="Büşra için sevgiyle hazırlanmış küçük bir anı köşesi.">
+<style>
+:root{--wine:#542b3a;--cream:#fff7f1}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#241820;color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}.cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,#291923ed,#633747e8),url("assets/ani-01.jpg") center/cover}
+.cover-card{width:min(520px,100%);text-align:center;padding:42px 28px;border:1px solid #ffffff45;border-radius:28px;background:#fff9f112;backdrop-filter:blur(12px);box-shadow:0 25px 80px #0006}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#f0c6d0}
+.cover h1{font-size:clamp(42px,9vw,68px);font-weight:400;margin:18px 0 10px}
+.cover p{font-size:17px;line-height:1.7;color:#f7e8e9}
+.start{margin-top:20px;border:0;border-radius:999px;padding:15px 27px;background:#f0c4ce;color:#542b3a;font:700 14px Arial,sans-serif;cursor:pointer}
+main{min-height:100vh;position:relative;isolation:isolate;background:linear-gradient(180deg,#211720 0%,#4c2b3a 52%,#211720 100%)}
+.photo-wall{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:34vh;gap:7px;opacity:.37;filter:saturate(.78)}
+.photo-wall img{width:100%;height:100%;object-fit:cover;border-radius:4px}.photo-wall:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1d141bd9,#3c2535a8 45%,#1d141bef)}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 22px 65px}
+.hero-inner{max-width:780px;text-shadow:0 3px 24px #170c14}.heart{font-size:32px;color:#f0b9c8;animation:pulse 2.2s infinite}
+h2{font-size:clamp(43px,9vw,78px);font-weight:400;line-height:1.02;margin:16px 0}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#f2cbd4}
+.message{font-size:clamp(17px,2.4vw,22px);line-height:1.9;color:#fff0eb;max-width:650px;margin:25px auto}
+.music-control{border:1px solid #f5d4dc88;background:#fff1;color:#fff;border-radius:999px;padding:12px 19px;cursor:pointer;font:13px Arial,sans-serif}
+.section{padding:65px 20px 85px;max-width:1100px;margin:auto;text-align:center}
+.section h3{font-size:clamp(30px,5vw,46px);font-weight:400;margin:0 0 14px}
+.section p{font-size:16px;line-height:1.8;color:#f3dfe2;max-width:650px;margin:0 auto 30px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.memory{margin:0;overflow:hidden;border-radius:15px;border:1px solid #ffffff30;background:#ffffff12;box-shadow:0 12px 32px #0003;min-height:170px}
+.memory img{display:block;width:100%;height:100%;min-height:220px;max-height:380px;object-fit:cover;transition:transform .7s}
+.memory:hover img{transform:scale(1.045)}.endnote{padding:70px 20px 100px;text-align:center}
+.endnote p{font-size:clamp(21px,4vw,30px);line-height:1.7}.endnote small{font:11px Arial,sans-serif;letter-spacing:3px;color:#e7bdc8}
+.petal{position:fixed;top:-12vh;z-index:10;pointer-events:none;color:#f5c6d0;opacity:.34;text-shadow:0 2px 8px #fff5;animation:fall linear infinite}
+.petal:nth-of-type(1){left:8%;font-size:22px;animation-duration:18s}.petal:nth-of-type(2){left:24%;font-size:16px;animation-duration:22s;animation-delay:-8s}
+.petal:nth-of-type(3){left:43%;font-size:25px;animation-duration:20s;animation-delay:-4s}.petal:nth-of-type(4){left:63%;font-size:18px;animation-duration:24s;animation-delay:-12s}
+.petal:nth-of-type(5){left:82%;font-size:23px;animation-duration:19s;animation-delay:-6s}.petal:nth-of-type(6){left:94%;font-size:15px;animation-duration:23s;animation-delay:-15s}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0deg)}50%{transform:translate3d(35px,55vh,0) rotate(180deg)}100%{transform:translate3d(-25px,115vh,0) rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@media(max-width:650px){.photo-wall{grid-template-columns:repeat(2,1fr);grid-auto-rows:27vh;gap:4px}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.memory img{min-height:170px;max-height:280px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="cover" id="cover"><div class="cover-card"><div class="eyebrow">Sana özel küçük bir sürpriz</div><div class="heart">♥</div><h1>Büşra</h1><p>Birlikte biriktirdiğimiz güzel anılara, bir de benden küçük bir not…</p><button class="start" id="start">Anılarımızı başlat ❤️</button></div></div>
+<audio id="song" preload="metadata" loop><source src="assets/bizim-sarkimiz.mp3" type="audio/mpeg"></audio>
+<main><div class="photo-wall" aria-hidden="true"><img src="assets/ani-01.jpg" alt=""><img src="assets/ani-02.jpg" alt=""><img src="assets/ani-03.jpg" alt=""><img src="assets/ani-04.jpg" alt=""><img src="assets/ani-05.jpg" alt=""><img src="assets/ani-06.jpg" alt=""><img src="assets/ani-07.jpg" alt=""><img src="assets/ani-08.jpg" alt=""></div>
+<span class="petal">✿</span><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span><span class="petal">✿</span><span class="petal">❀</span>
+<section class="hero"><div class="hero-inner"><div class="subtitle">Benim en güzel tesadüfüm</div><div class="heart">♥</div><h2>Büşra'm</h2>
+<p class="message">Bazı anlar fotoğraflara sığar, bazılarıysa insanın kalbine yerleşir. Seninle olan her kare, dönüp baktığımda yüzümde aynı gülümsemeyi bırakıyor. İyi ki yollarımız kesişmiş, iyi ki varsın. ❤️</p>
+<button class="music-control" id="musicToggle">♫ Şarkımızı duraklat</button></div></section>
+<section class="section"><h3>Biriktirdiğimiz güzel anlar</h3><p>Her fotoğrafın içinde ayrı bir gülüş, ayrı bir hikâye var. Hepsi benim için çok kıymetli.</p><div class="gallery"><figure class="memory"><img src="assets/ani-01.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-02.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-03.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-04.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-05.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-06.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-07.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-08.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-09.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure><figure class="memory"><img src="assets/ani-10.jpg" alt="Birlikte güzel bir anı" loading="lazy"></figure></div></section>
+<section class="endnote"><div class="heart">♥</div><p>“Dünyanın en güzel yeri,<br>senin yanın.”</p><div style="width:65px;height:1px;background:#e9aebd;margin:22px auto"></div><small>İYİ Kİ VARSIN BÜŞRA</small></section></main>
+<script>
+const cover=document.getElementById('cover'),song=document.getElementById('song'),toggle=document.getElementById('musicToggle');
+function updateMusic(){toggle.textContent=song.paused?'♫ Şarkıyı çal':'♫ Şarkımız çalıyor · Duraklat';}
+document.getElementById('start').addEventListener('click',async()=>{cover.style.transition='opacity .9s';cover.style.opacity='0';setTimeout(()=>cover.remove(),950);try{await song.play();}catch(e){updateMusic();}});
+toggle.addEventListener('click',async()=>{if(song.paused){try{await song.play();}catch(e){}}else{song.pause();}updateMusic();});
+song.addEventListener('play',updateMusic);song.addEventListener('pause',updateMusic);
+</script></body></html>
