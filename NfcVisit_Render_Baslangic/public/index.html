@@ -4,399 +4,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#081629">
-<title>NfcVisit | Tek Dokunuş, Tüm İletişim</title>
-<meta name="description" content="NfcVisit ile dijital kartvizitini keşfet. NFC teknolojisiyle iletişim bilgilerini tek dokunuşla paylaş.">
+<meta name="theme-color" content="#071522">
+<title>NfcVisit | Dijital Kartvizit</title>
+<meta name="description" content="NfcVisit ile dijital kartvizitini oluştur. Tek dokunuşla iletişim kur, bilgilerini paylaş.">
 
 <style>
 :root {
-  --bg:#071426;
-  --bg2:#0c2037;
-  --card:#102943;
-  --cyan:#43dfce;
-  --white:#f5fbff;
-  --muted:#a9bbcc;
+  --bg: #071522;
+  --panel: #0d2030;
+  --turquoise: #42e0d0;
+  --white: #f4fbff;
+  --muted: #9aafbd;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
-  overflow-x:hidden;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
-a{text-decoration:none;color:inherit}
-button{font:inherit}
-.container{width:min(1160px,90%);margin:auto}
-header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(7,20,38,.86);
-  backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(255,255,255,.08);
+body::before {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: #16cdbb;
+  filter: blur(170px);
+  opacity: .12;
+  top: 10%;
+  left: -250px;
+  pointer-events: none;
 }
-.nav{
-  height:78px;display:flex;align-items:center;
-  justify-content:space-between;
+a { color: inherit; text-decoration: none; }
+.container { width: min(1120px, 90%); margin: auto; }
+
+/* NAVIGATION */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(7,21,34,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,.07);
 }
-.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
-.logo span{color:var(--cyan)}
-.navlinks{display:flex;align-items:center;gap:32px;color:#c4d1de;font-size:14px}
-.navlinks a:hover{color:var(--cyan)}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:14px 23px;border-radius:12px;
-  background:var(--cyan);color:#06202b;
-  font-weight:800;border:0;cursor:pointer;
-  transition:.25s;box-shadow:0 8px 28px rgba(67,223,206,.15);
+nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(67,223,206,.3)}
-.btn-outline{
-  background:transparent;color:var(--white);
-  border:1px solid rgba(255,255,255,.25);box-shadow:none;
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
 }
-.hero{
-  min-height:650px;display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;gap:35px;padding:85px 0 100px;
-  position:relative;
+.logo span { color: var(--turquoise); }
+.nav-links { display: flex; gap: 30px; color: var(--muted); font-size: 14px; }
+.nav-links a:hover { color: var(--turquoise); }
+.nav-button {
+  padding: 12px 19px;
+  border-radius: 9px;
+  background: var(--turquoise);
+  color: #06202a;
+  font-weight: 800;
+  font-size: 13px;
 }
-.hero:before{
-  content:"";position:absolute;width:500px;height:500px;
-  border-radius:50%;background:rgba(41,205,195,.12);
-  filter:blur(100px);right:5%;top:5%;pointer-events:none;
+
+/* HERO */
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 50px;
+  padding: 85px 0;
 }
-.eyebrow{
-  color:var(--cyan);font-size:12px;letter-spacing:3px;
-  font-weight:800;text-transform:uppercase;margin-bottom:24px;
+.eyebrow {
+  display: inline-block;
+  color: var(--turquoise);
+  border: 1px solid rgba(66,224,208,.3);
+  background: rgba(66,224,208,.07);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
 }
-h1{
-  font-size:clamp(43px,6vw,76px);
-  line-height:1.05;letter-spacing:-3px;
-  margin-bottom:25px;
+.hero h1 {
+  font-size: clamp(42px, 5.5vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+  margin-bottom: 22px;
 }
-h1 span{
-  color:var(--cyan);
-  text-shadow:0 0 35px rgba(67,223,206,.18);
+.hero h1 span { color: var(--turquoise); }
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 490px;
 }
-.hero-copy{
-  color:var(--muted);font-size:18px;
-  line-height:1.8;max-width:520px;margin-bottom:32px;
+.hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+.primary-button, .secondary-button {
+  padding: 15px 23px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .25s;
 }
-.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-.hero-note{margin-top:28px;color:#8298ac;font-size:12px}
-.visual{
-  min-height:420px;display:flex;align-items:center;
-  justify-content:center;position:relative;perspective:1000px;
+.primary-button { background: var(--turquoise); color: #06202a; }
+.secondary-button { border: 1px solid #294354; color: white; }
+.primary-button:hover, .secondary-button:hover { transform: translateY(-4px); }
+
+/* CARD PREVIEW */
+.preview-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 440px;
+  perspective: 1000px;
 }
-.glow{
-  position:absolute;width:310px;height:310px;
-  background:rgba(67,223,206,.19);filter:blur(75px);
-  border-radius:50%;
+.glow {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  background: var(--turquoise);
+  filter: blur(110px);
+  opacity: .17;
 }
-.nfc-card{
-  width:min(390px,90%);aspect-ratio:1.59;
-  border-radius:23px;padding:28px;
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#183b53,#071725 70%);
-  border:1px solid rgba(111,239,226,.55);
-  box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 35px rgba(67,223,206,.13);
-  transform:rotateY(-15deg) rotateX(7deg);
-  animation:float 5s ease-in-out infinite;
+.digital-card {
+  width: min(340px, 90%);
+  min-height: 410px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 25px;
+  padding: 29px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #18394a, #0b1c2a 65%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  animation: float 5s ease-in-out infinite;
+  transition: transform .3s, box-shadow .3s;
 }
-.nfc-card:before{
-  content:"";position:absolute;width:260px;height:260px;
-  border:1px solid rgba(67,223,206,.2);
-  border-radius:50%;right:-100px;top:-100px;
-  box-shadow:0 0 0 25px rgba(67,223,206,.035),
-  0 0 0 55px rgba(67,223,206,.025);
+.digital-card:hover {
+  transform: rotateY(-5deg) rotateX(4deg) translateY(-8px);
+  box-shadow: 0 35px 90px rgba(66,224,208,.16);
 }
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.card-brand{font-size:22px;font-weight:900}
-.card-brand span{color:var(--cyan)}
-.nfc-symbol{font-size:29px;color:var(--cyan)}
-.card-bottom{position:absolute;bottom:28px;left:28px}
-.card-name{font-size:21px;font-weight:800}
-.card-caption{color:#9bb3c5;font-size:11px;letter-spacing:3px;margin-top:7px}
-.card-light{
-  position:absolute;bottom:-100px;right:-40px;width:210px;height:210px;
-  border-radius:50%;background:rgba(67,223,206,.15);filter:blur(35px);
+.digital-card::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(66,224,208,.18);
+  border-radius: 50%;
+  right: -130px;
+  top: -110px;
+  box-shadow: 0 0 0 25px rgba(66,224,208,.035), 0 0 0 50px rgba(66,224,208,.025);
 }
-@keyframes float{
-  0%,100%{transform:translateY(0) rotateY(-15deg) rotateX(7deg)}
-  50%{transform:translateY(-18px) rotateY(-9deg) rotateX(4deg)}
+.card-brand { color: var(--turquoise); font-weight: 800; letter-spacing: 1px; font-size: 14px; }
+.avatar {
+  width: 75px;
+  height: 75px;
+  margin: 35px 0 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #42e0d0, #167f89);
+  color: #06202a;
+  font-size: 25px;
+  font-weight: 800;
+  box-shadow: 0 0 30px rgba(66,224,208,.2);
 }
-.section{padding:90px 0}
-.section-head{text-align:center;max-width:650px;margin:0 auto 48px}
-.section-head h2{font-size:clamp(30px,4vw,45px);margin-bottom:16px;letter-spacing:-1.5px}
-.section-head p{color:var(--muted);line-height:1.8}
-.features{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+.card-name { font-size: 25px; margin-bottom: 8px; }
+.card-job { color: var(--turquoise); font-size: 13px; margin-bottom: 24px; }
+.card-line { height: 1px; background: rgba(255,255,255,.12); margin-bottom: 20px; }
+.card-links { display: flex; gap: 10px; margin-bottom: 22px; }
+.card-links span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px;
+  font-size: 17px;
 }
-.feature{
-  padding:30px;border:1px solid rgba(255,255,255,.09);
-  border-radius:19px;background:linear-gradient(145deg,#102943,#0b1b2d);
-  transition:.35s;
+.save-contact {
+  display: block;
+  text-align: center;
+  padding: 13px;
+  background: var(--turquoise);
+  color: #06202a;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
 }
-.feature:hover{transform:translateY(-8px);border-color:rgba(67,223,206,.5)}
-.feature-icon{
-  width:53px;height:53px;border-radius:15px;
-  display:grid;place-items:center;background:rgba(67,223,206,.12);
-  color:var(--cyan);font-size:25px;margin-bottom:23px;
+.card-caption {
+  position: absolute;
+  bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+  width: 100%;
 }
-.feature h3{font-size:20px;margin-bottom:12px}
-.feature p{color:var(--muted);line-height:1.7;font-size:14px}
-.products{background:linear-gradient(180deg,transparent,rgba(14,39,62,.6),transparent)}
-.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.product{
-  padding:28px;border:1px solid rgba(255,255,255,.1);
-  background:#0e2238;border-radius:22px;overflow:hidden;
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-15px) rotate(-1deg); }
 }
-.product-art{
-  min-height:220px;display:grid;place-items:center;
-  background:radial-gradient(circle,rgba(67,223,206,.14),transparent 65%);
-  border-radius:16px;margin-bottom:24px;
+
+/* SECTIONS */
+section.content-section { padding: 85px 0; }
+.section-heading { text-align: center; margin-bottom: 48px; }
+.section-heading h2 { font-size: 36px; margin-bottom: 13px; }
+.section-heading h2 span { color: var(--turquoise); }
+.section-heading p { color: var(--muted); line-height: 1.7; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
 }
-.mini-card{
-  width:230px;aspect-ratio:1.6;border-radius:15px;
-  background:linear-gradient(135deg,#1b4055,#071522);
-  border:1px solid rgba(67,223,206,.5);
-  box-shadow:0 20px 45px #0008;display:flex;
-  flex-direction:column;justify-content:space-between;padding:20px;
-  transform:rotate(-8deg);transition:.4s;
+.feature {
+  padding: 29px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 16px;
+  background: rgba(13,32,48,.7);
+  transition: .3s;
 }
-.product:hover .mini-card{transform:rotate(0) scale(1.05)}
-.mini-card strong{font-size:17px}
-.mini-card span{font-size:10px;color:var(--cyan);letter-spacing:2px}
-.product h3{font-size:21px;margin-bottom:10px}
-.product p{color:var(--muted);line-height:1.7;font-size:14px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{text-align:center;padding:25px}
-.step-number{
-  width:55px;height:55px;border-radius:50%;margin:0 auto 20px;
-  display:grid;place-items:center;background:var(--cyan);
-  color:#08202a;font-size:20px;font-weight:900;
+.feature:hover {
+  transform: translateY(-7px);
+  border-color: rgba(66,224,208,.5);
 }
-.step h3{margin-bottom:10px}
-.step p{color:var(--muted);font-size:14px;line-height:1.7}
-.cta{
-  text-align:center;padding:65px 25px;
-  border:1px solid rgba(67,223,206,.2);
-  border-radius:25px;
-  background:radial-gradient(ellipse at top,rgba(67,223,206,.16),transparent 70%),#0d2136;
+.feature-icon { font-size: 28px; margin-bottom: 18px; }
+.feature h3 { margin-bottom: 12px; font-size: 18px; }
+.feature p { color: var(--muted); line-height: 1.7; font-size: 14px; }
+
+/* HOW IT WORKS */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
 }
-.cta h2{font-size:clamp(30px,4vw,46px);margin-bottom:15px}
-.cta p{color:var(--muted);margin-bottom:28px;line-height:1.7}
-footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.08);margin-top:80px}
-.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{color:#8da2b5;font-size:13px;margin-top:10px}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-.menu-btn{display:none;background:none;color:white;border:0;font-size:27px;cursor:pointer}
-@media(max-width:760px){
-  .nav{height:68px}
-  .menu-btn{display:block}
-  .navlinks{
-    display:none;position:absolute;top:68px;left:0;right:0;
-    background:#0b1c30;padding:25px 5%;flex-direction:column;
-    align-items:flex-start;border-bottom:1px solid #ffffff18;
+.step { text-align: center; padding: 25px; }
+.step-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(66,224,208,.12);
+  border: 1px solid rgba(66,224,208,.4);
+  color: var(--turquoise);
+  font-size: 20px;
+  font-weight: 800;
+}
+.step h3 { margin-bottom: 10px; }
+.step p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* CTA + FOOTER */
+.cta {
+  padding: 55px 25px;
+  text-align: center;
+  background: linear-gradient(120deg, #103044, #0c2634);
+  border: 1px solid rgba(66,224,208,.2);
+  border-radius: 22px;
+}
+.cta h2 { font-size: 32px; margin-bottom: 15px; }
+.cta p { color: var(--muted); margin-bottom: 25px; }
+footer {
+  margin-top: 85px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+
+.reveal { opacity: 0; transform: translateY(25px); transition: .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media(max-width: 800px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding: 65px 0; gap: 25px; }
+  .hero p { margin: auto; }
+  .hero-actions { justify-content: center; }
+  .preview-area { min-height: 470px; }
+  .features, .steps { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 29px; }
+  .nav-links { display: none; }
+  .nav-button { padding: 10px 13px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
   }
-  .navlinks.open{display:flex}
-  .navlinks .btn{width:100%}
-  .hero{grid-template-columns:1fr;padding:65px 0;gap:15px}
-  .hero-copy{font-size:16px}
-  .visual{min-height:320px}
-  .nfc-card{width:88%}
-  .features,.steps{grid-template-columns:1fr}
-  .product-grid{grid-template-columns:1fr}
-  .section{padding:65px 0}
-  h1{letter-spacing:-2px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div class="container nav">
-    <a class="logo" href="#">Nfc<span>Visit</span></a>
-    <button class="menu-btn" id="menuBtn" aria-label="Menüyü aç">☰</button>
-    <nav class="navlinks" id="navLinks">
-      <a href="#ozellikler">Özellikler</a>
-      <a href="#urunler">Ürünler</a>
-      <a href="#nasil">Nasıl Çalışır?</a>
-      <a href="#iletisim" class="btn">Bize Ulaşın ↗</a>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">Nfc<span>Visit</span></a>
+      <div class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#nasil-calisir">Nasıl Çalışır?</a>
+        <a href="#ornek-kart">Örnek Kart</a>
+      </div>
+      <a class="nav-button" href="mailto:info@nfcvisit.com.tr">Bize Ulaşın</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="container hero">
-  <div class="reveal">
-    <div class="eyebrow">Yeni nesil dijital iletişim</div>
-    <h1>Bir dokunuşla,<br><span>her şey seninle.</span></h1>
-    <p class="hero-copy">
-      Kartvizitini yeniden keşfet. NfcVisit ile iletişim bilgilerini
-      tek dokunuşla paylaş, profesyonel dünyada fark yarat.
-    </p>
-    <div class="hero-actions">
-      <a href="#urunler" class="btn">Ürünleri keşfet ↗</a>
-      <a href="#nasil" class="btn btn-outline">Nasıl çalışır?</a>
-    </div>
-    <p class="hero-note">✦ Temassız paylaşım · Modern tasarım · Kolay kullanım</p>
-  </div>
-
-  <div class="visual">
-    <div class="glow"></div>
-    <div class="nfc-card">
-      <div class="card-top">
-        <div class="card-brand">Nfc<span style="color:#43dfce">Visit</span></div>
-        <div class="nfc-symbol">)))</div>
-      </div>
-      <div class="card-bottom">
-        <div class="card-name">Your Digital Identity</div>
-        <div class="card-caption">ONE TOUCH · ONE CONNECTION</div>
-      </div>
-      <div class="card-light"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section container" id="ozellikler">
-  <div class="section-head reveal">
-    <div class="eyebrow">Neden NfcVisit?</div>
-    <h2>İletişimin daha akıllı yolu.</h2>
-    <p>İş bağlantılarını paylaşmak artık çok daha kolay, şık ve hızlı.</p>
-  </div>
-  <div class="features">
-    <article class="feature reveal">
-      <div class="feature-icon">⌁</div>
-      <h3>Tek dokunuş</h3>
-      <p>NFC destekli telefonlarla iletişim sayfanı kolayca paylaş.</p>
-    </article>
-    <article class="feature reveal">
-      <div class="feature-icon">✧</div>
-      <h3>Sana özel tasarım</h3>
-      <p>Markanı ve tarzını yansıtan modern dijital kartvizit deneyimi.</p>
-    </article>
-    <article class="feature reveal">
-      <div class="feature-icon">↗</div>
-      <h3>Kolay paylaşım</h3>
-      <p>Telefon, e-posta ve sosyal medya bağlantılarını tek yerde sun.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section products" id="urunler">
   <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">NfcVisit koleksiyonu</div>
-      <h2>Tarzını tek dokunuşla göster.</h2>
-      <p>İş dünyasında ilk izlenimini güçlendirecek akıllı çözümler.</p>
-    </div>
-    <div class="product-grid">
-      <article class="product reveal">
-        <div class="product-art">
-          <div class="mini-card">
-            <strong>NfcVisit</strong>
-            <span>SMART NFC CARD</span>
-          </div>
+    <section class="hero">
+      <div class="hero-text reveal">
+        <div class="eyebrow">YENİ NESİL DİJİTAL KARTVİZİT</div>
+        <h1>Tanışmanın en <span>akıllı</span> yolu.</h1>
+        <p>
+          Kartvizitini dijitale taşı. İletişim bilgilerini, sosyal medya
+          hesaplarını ve profesyonel kimliğini tek dokunuşla paylaş.
+        </p>
+        <div class="hero-actions">
+          <a href="#ornek-kart" class="primary-button">Kartı Keşfet ↗</a>
+          <a href="#ozellikler" class="secondary-button">Daha Fazla Bilgi</a>
         </div>
-        <h3>NFC Kartvizit</h3>
-        <p>Bilgilerini paylaşmanın modern ve pratik yolu. Kişiselleştirilebilir kart tasarımları.</p>
-      </article>
-      <article class="product reveal">
-        <div class="product-art">
-          <div style="width:150px;height:235px;border:5px solid #25465a;border-radius:25px;background:linear-gradient(160deg,#18364c,#071426);padding:18px;text-align:center;box-shadow:0 20px 45px #0008">
-            <div style="width:48px;height:48px;border-radius:50%;background:#43dfce;margin:12px auto"></div>
-            <strong style="font-size:14px">NfcVisit</strong>
-            <div style="height:6px;background:#43dfce66;border-radius:8px;margin:15px 0"></div>
-            <div style="height:6px;background:#ffffff25;border-radius:8px;margin:10px 0"></div>
-            <div style="height:6px;background:#ffffff25;border-radius:8px;margin:10px 0"></div>
-            <div style="height:25px;background:#43dfce;border-radius:8px;margin-top:20px"></div>
+      </div>
+
+      <div class="preview-area reveal" id="ornek-kart">
+        <div class="glow"></div>
+        <div class="digital-card">
+          <div class="card-brand">NfcVisit.</div>
+          <div class="avatar">AY</div>
+          <h2 class="card-name">Ahmet Yılmaz</h2>
+          <div class="card-job">İşletme Sahibi · Örnek Kart</div>
+          <div class="card-line"></div>
+          <div class="card-links">
+            <span>☎</span>
+            <span>◉</span>
+            <span>◎</span>
+            <span>✉</span>
           </div>
+          <a class="save-contact" href="#nasil-calisir">＋ Rehbere Kaydet</a>
         </div>
-        <h3>Dijital Kartvizit</h3>
-        <p>İletişim bilgilerini, sosyal medya hesaplarını ve bağlantılarını tek sayfada topla.</p>
-      </article>
-    </div>
-  </div>
-</section>
+        <div class="card-caption">DİJİTAL KARTVİZİT ÖN İZLEMESİ</div>
+      </div>
+    </section>
 
-<section class="section container" id="nasil">
-  <div class="section-head reveal">
-    <div class="eyebrow">Üç kolay adım</div>
-    <h2>Paylaşmak hiç bu kadar kolay olmamıştı.</h2>
-  </div>
-  <div class="steps">
-    <article class="step reveal">
-      <div class="step-number">1</div>
-      <h3>Kartını seç</h3>
-      <p>Tarzına uygun NFC kartvizit tasarımını belirle.</p>
-    </article>
-    <article class="step reveal">
-      <div class="step-number">2</div>
-      <h3>Bilgilerini ekle</h3>
-      <p>Dijital kartvizitinde görünmesini istediğin bilgileri hazırla.</p>
-    </article>
-    <article class="step reveal">
-      <div class="step-number">3</div>
-      <h3>Dokundur ve paylaş</h3>
-      <p>Uyumlu telefona dokundurarak dijital kartvizitini paylaş.</p>
-    </article>
-  </div>
-</section>
+    <section class="content-section" id="ozellikler">
+      <div class="section-heading reveal">
+        <h2>Bir karttan <span>çok daha fazlası.</span></h2>
+        <p>İş bağlantılarını kurmanın modern ve pratik yolu.</p>
+      </div>
+      <div class="features">
+        <article class="feature reveal">
+          <div class="feature-icon">📲</div>
+          <h3>Tek Dokunuşla Paylaş</h3>
+          <p>NFC teknolojisi ve bağlantı üzerinden kartvizitini kolayca paylaş.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">🌐</div>
+          <h3>Tüm Bilgilerin Tek Yerde</h3>
+          <p>Telefon, e-posta ve sosyal medya bağlantılarını tek sayfada buluştur.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature-icon">💼</div>
+          <h3>Profesyonel Görünüm</h3>
+          <p>Kendini ve markanı modern bir dijital kartvizitle tanıt.</p>
+        </article>
+      </div>
+    </section>
 
-<section class="container" id="iletisim">
-  <div class="cta reveal">
-    <div class="eyebrow">NfcVisit dünyasına katıl</div>
-    <h2>İlk izlenimini değiştirmeye hazır mısın?</h2>
-    <p>Akıllı kartvizit deneyimi hakkında bilgi almak için bizimle iletişime geç.</p>
-    <a href="mailto:info@nfcvisit.com.tr" class="btn">E-posta ile iletişim ↗</a>
+    <section class="content-section" id="nasil-calisir">
+      <div class="section-heading reveal">
+        <h2>Nasıl <span>çalışır?</span></h2>
+        <p>Dijital dünyada tanışmak artık çok daha kolay.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <h3>Kartını Oluştur</h3>
+          <p>İletişim bilgilerini ve sosyal medya hesaplarını belirle.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <h3>Paylaş</h3>
+          <p>NFC kartın veya kişisel bağlantınla bilgilerini paylaş.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <h3>Bağlantı Kur</h3>
+          <p>Karşındaki kişi bilgilerine kolayca ulaşsın.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta reveal">
+      <h2>Sen de dijital dünyaya geç.</h2>
+      <p>NfcVisit ile tanış, kartvizitini yeniden keşfet.</p>
+      <a href="mailto:info@nfcvisit.com.tr" class="primary-button">İletişime Geç ↗</a>
+    </section>
   </div>
-</section>
 </main>
 
 <footer>
   <div class="container footer-inner">
-    <div>
-      <a class="logo" href="#">Nfc<span>Visit</span></a>
-      <p>Tek Dokunuş, Tüm İletişim.</p>
-    </div>
-    <p>© <span id="year"></span> NfcVisit. Tüm hakları saklıdır.</p>
+    <div class="logo">Nfc<span>Visit</span></div>
+    <div>© 2026 NfcVisit. Tüm hakları saklıdır.</div>
   </div>
 </footer>
 
 <script>
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",()=>{
-  navLinks.classList.toggle("open");
-  menuBtn.textContent=navLinks.classList.contains("open")?"✕":"☰";
-});
-
-document.querySelectorAll(".navlinks a").forEach(link=>{
-  link.addEventListener("click",()=>{
-    navLinks.classList.remove("open");
-    menuBtn.textContent="☰";
-  });
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     }
   });
-},{threshold:.12});
+}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
 </script>
 </body>
 </html>
