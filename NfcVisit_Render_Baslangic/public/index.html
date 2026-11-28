@@ -6,300 +6,305 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071522">
 <title>NfcVisit | Dijital Kartvizit</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23071522'/%3E%3Ctext x='50' y='70' font-size='68' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2342e0d0'%3EN%3C/text%3E%3C/svg%3E">
-<meta name="description" content="NfcVisit ile dijital kartvizitini oluştur. Tek dokunuşla iletişim kur, bilgilerini paylaş.">
+<meta name="description" content="NfcVisit ile dijital kartvizitini oluştur ve tek dokunuşla paylaş.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23071522'/%3E%3Ctext x='50' y='70' font-size='68' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2342e0d0'%3EN%3C/text%3E%3C/svg%3E">
 
 <style>
 :root {
-  --bg: #071522;
-  --panel: #0d2030;
-  --turquoise: #42e0d0;
-  --white: #f4fbff;
-  --muted: #9aafbd;
+  --bg:#071522;
+  --panel:#0d2030;
+  --turquoise:#42e0d0;
+  --white:#f4fbff;
+  --muted:#9aafbd;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-  background: var(--bg);
-  color: var(--white);
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
 body::before {
-  content: "";
-  position: fixed;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  background: #16cdbb;
-  filter: blur(170px);
-  opacity: .12;
-  top: 10%;
-  left: -250px;
-  pointer-events: none;
+  content:"";
+  position:fixed;
+  width:500px;height:500px;
+  border-radius:50%;
+  background:#16cdbb;
+  filter:blur(170px);
+  opacity:.12;
+  top:10%;left:-250px;
+  pointer-events:none;
 }
-a { color: inherit; text-decoration: none; }
-.container { width: min(1120px, 90%); margin: auto; }
+a {color:inherit;text-decoration:none}
+button {font:inherit}
+.container {width:min(1120px,90%);margin:auto}
 
-/* NAVIGATION */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(7,21,34,.88);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(255,255,255,.07);
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,21,34,.9);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid rgba(255,255,255,.07);
 }
 nav {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  height:76px;display:flex;
+  align-items:center;justify-content:space-between;
 }
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-.logo span { color: var(--turquoise); }
-.nav-links { display: flex; gap: 30px; color: var(--muted); font-size: 14px; }
-.nav-links a:hover { color: var(--turquoise); }
+.logo {font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--turquoise)}
+.nav-links {display:flex;gap:30px;color:var(--muted);font-size:14px}
+.nav-links a:hover {color:var(--turquoise)}
 .nav-button {
-  padding: 12px 19px;
-  border-radius: 9px;
-  background: var(--turquoise);
-  color: #06202a;
-  font-weight: 800;
-  font-size: 13px;
+  padding:12px 19px;border-radius:9px;
+  background:var(--turquoise);color:#06202a;
+  font-weight:800;font-size:13px;
 }
 
-/* HERO */
 .hero {
-  min-height: 650px;
-  display: grid;
-  grid-template-columns: 1.05fr .95fr;
-  align-items: center;
-  gap: 50px;
-  padding: 85px 0;
+  min-height:650px;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:50px;padding:85px 0;
 }
 .eyebrow {
-  display: inline-block;
-  color: var(--turquoise);
-  border: 1px solid rgba(66,224,208,.3);
-  background: rgba(66,224,208,.07);
-  border-radius: 30px;
-  padding: 9px 15px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin-bottom: 25px;
+  display:inline-block;color:var(--turquoise);
+  border:1px solid rgba(66,224,208,.3);
+  background:rgba(66,224,208,.07);
+  border-radius:30px;padding:9px 15px;
+  font-size:12px;letter-spacing:1px;margin-bottom:25px;
 }
 .hero h1 {
-  font-size: clamp(42px, 5.5vw, 68px);
-  line-height: 1.08;
-  letter-spacing: -2.5px;
-  margin-bottom: 22px;
+  font-size:clamp(42px,5.5vw,68px);
+  line-height:1.08;letter-spacing:-2.5px;margin-bottom:22px;
 }
-.hero h1 span { color: var(--turquoise); }
-.hero p {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 16px;
-  max-width: 490px;
+.hero h1 span {color:var(--turquoise)}
+.hero p {color:var(--muted);line-height:1.8;font-size:16px;max-width:490px}
+.hero-actions {display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.primary-button,.secondary-button {
+  display:inline-block;padding:15px 23px;border-radius:9px;
+  font-weight:700;font-size:14px;transition:.25s;
 }
-.hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
-.primary-button, .secondary-button {
-  padding: 15px 23px;
-  border-radius: 9px;
-  font-weight: 700;
-  font-size: 14px;
-  transition: .25s;
-}
-.primary-button { background: var(--turquoise); color: #06202a; }
-.secondary-button { border: 1px solid #294354; color: white; }
-.primary-button:hover, .secondary-button:hover { transform: translateY(-4px); }
+.primary-button {background:var(--turquoise);color:#06202a}
+.secondary-button {border:1px solid #294354;color:white}
+.primary-button:hover,.secondary-button:hover {transform:translateY(-4px)}
 
-/* CARD PREVIEW */
 .preview-area {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  min-height: 440px;
-  perspective: 1000px;
+  display:flex;justify-content:center;align-items:center;
+  position:relative;min-height:470px;perspective:1000px;
 }
 .glow {
-  position: absolute;
-  width: 310px;
-  height: 310px;
-  background: var(--turquoise);
-  filter: blur(110px);
-  opacity: .17;
+  position:absolute;width:310px;height:310px;
+  background:var(--turquoise);filter:blur(110px);opacity:.17;
 }
 .digital-card {
-  width: min(340px, 90%);
-  min-height: 410px;
-  border: 1px solid rgba(255,255,255,.17);
-  border-radius: 25px;
-  padding: 29px;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(145deg, #18394a, #0b1c2a 65%);
-  box-shadow: 0 30px 80px rgba(0,0,0,.4);
-  animation: float 5s ease-in-out infinite;
-  transition: transform .3s, box-shadow .3s;
+  width:min(340px,90%);min-height:410px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:25px;padding:29px;position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#18394a,#0b1c2a 65%);
+  box-shadow:0 30px 80px rgba(0,0,0,.4);
+  animation:float 5s ease-in-out infinite;
+  transition:transform .3s,box-shadow .3s;
+  cursor:pointer;
+  text-align:left;color:var(--white);
 }
 .digital-card:hover {
-  transform: rotateY(-5deg) rotateX(4deg) translateY(-8px);
-  box-shadow: 0 35px 90px rgba(66,224,208,.16);
+  transform:rotateY(-5deg) rotateX(4deg) translateY(-8px);
+  box-shadow:0 35px 90px rgba(66,224,208,.16);
 }
 .digital-card::before {
-  content: "";
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  border: 1px solid rgba(66,224,208,.18);
-  border-radius: 50%;
-  right: -130px;
-  top: -110px;
-  box-shadow: 0 0 0 25px rgba(66,224,208,.035), 0 0 0 50px rgba(66,224,208,.025);
+  content:"";position:absolute;width:240px;height:240px;
+  border:1px solid rgba(66,224,208,.18);
+  border-radius:50%;right:-130px;top:-110px;
+  box-shadow:0 0 0 25px rgba(66,224,208,.035),0 0 0 50px rgba(66,224,208,.025);
+  pointer-events:none;
 }
-.card-brand { color: var(--turquoise); font-weight: 800; letter-spacing: 1px; font-size: 14px; }
+.card-brand {color:var(--turquoise);font-weight:800;letter-spacing:1px;font-size:14px}
 .avatar {
-  width: 75px;
-  height: 75px;
-  margin: 35px 0 20px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #42e0d0, #167f89);
-  color: #06202a;
-  font-size: 25px;
-  font-weight: 800;
-  box-shadow: 0 0 30px rgba(66,224,208,.2);
+  width:75px;height:75px;margin:35px 0 20px;
+  border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#42e0d0,#167f89);
+  color:#06202a;font-size:25px;font-weight:800;
+  box-shadow:0 0 30px rgba(66,224,208,.2);
 }
-.card-name { font-size: 25px; margin-bottom: 8px; }
-.card-job { color: var(--turquoise); font-size: 13px; margin-bottom: 24px; }
-.card-line { height: 1px; background: rgba(255,255,255,.12); margin-bottom: 20px; }
-.card-links { display: flex; gap: 10px; margin-bottom: 22px; }
+.card-name {font-size:25px;margin-bottom:8px}
+.card-job {color:var(--turquoise);font-size:13px;margin-bottom:24px}
+.card-line {height:1px;background:rgba(255,255,255,.12);margin-bottom:20px}
+.card-links {display:flex;gap:10px;margin-bottom:22px}
 .card-links span {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 10px;
-  font-size: 17px;
+  width:38px;height:38px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;font-size:17px;
 }
 .save-contact {
-  display: block;
-  text-align: center;
-  padding: 13px;
-  background: var(--turquoise);
-  color: #06202a;
-  border-radius: 9px;
-  font-size: 13px;
-  font-weight: 800;
+  display:block;text-align:center;padding:13px;
+  background:var(--turquoise);color:#06202a;
+  border-radius:9px;font-size:13px;font-weight:800;
 }
 .card-caption {
-  position: absolute;
-  bottom: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-align: center;
-  width: 100%;
+  position:absolute;bottom:4px;color:var(--muted);
+  font-size:11px;letter-spacing:2px;text-align:center;width:100%;
+}
+.tap-hint {
+  position:absolute;top:12px;right:10px;
+  color:var(--turquoise);font-size:11px;
+  letter-spacing:.5px;animation:pulse 1.8s infinite;
 }
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(1deg); }
-  50% { transform: translateY(-15px) rotate(-1deg); }
+  0%,100% {transform:translateY(0) rotate(1deg)}
+  50% {transform:translateY(-15px) rotate(-1deg)}
 }
-
-/* SECTIONS */
-section.content-section { padding: 85px 0; }
-.section-heading { text-align: center; margin-bottom: 48px; }
-.section-heading h2 { font-size: 36px; margin-bottom: 13px; }
-.section-heading h2 span { color: var(--turquoise); }
-.section-heading p { color: var(--muted); line-height: 1.7; }
-.features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
+@keyframes pulse {50%{opacity:.4}}
+section.content-section {padding:85px 0}
+.section-heading {text-align:center;margin-bottom:48px}
+.section-heading h2 {font-size:36px;margin-bottom:13px}
+.section-heading h2 span {color:var(--turquoise)}
+.section-heading p {color:var(--muted);line-height:1.7}
+.features {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .feature {
-  padding: 29px;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 16px;
-  background: rgba(13,32,48,.7);
-  transition: .3s;
+  padding:29px;border:1px solid rgba(255,255,255,.09);
+  border-radius:16px;background:rgba(13,32,48,.7);transition:.3s;
 }
-.feature:hover {
-  transform: translateY(-7px);
-  border-color: rgba(66,224,208,.5);
-}
-.feature-icon { font-size: 28px; margin-bottom: 18px; }
-.feature h3 { margin-bottom: 12px; font-size: 18px; }
-.feature p { color: var(--muted); line-height: 1.7; font-size: 14px; }
-
-/* HOW IT WORKS */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
-.step { text-align: center; padding: 25px; }
+.feature:hover {transform:translateY(-7px);border-color:rgba(66,224,208,.5)}
+.feature-icon {font-size:28px;margin-bottom:18px}
+.feature h3 {margin-bottom:12px;font-size:18px}
+.feature p {color:var(--muted);line-height:1.7;font-size:14px}
+.steps {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step {text-align:center;padding:25px}
 .step-number {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  margin: 0 auto 20px;
-  display: grid;
-  place-items: center;
-  background: rgba(66,224,208,.12);
-  border: 1px solid rgba(66,224,208,.4);
-  color: var(--turquoise);
-  font-size: 20px;
-  font-weight: 800;
+  width:52px;height:52px;border-radius:50%;margin:0 auto 20px;
+  display:grid;place-items:center;background:rgba(66,224,208,.12);
+  border:1px solid rgba(66,224,208,.4);color:var(--turquoise);
+  font-size:20px;font-weight:800;
 }
-.step h3 { margin-bottom: 10px; }
-.step p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-
-/* CTA + FOOTER */
+.step h3 {margin-bottom:10px}
+.step p {color:var(--muted);font-size:14px;line-height:1.7}
 .cta {
-  padding: 55px 25px;
-  text-align: center;
-  background: linear-gradient(120deg, #103044, #0c2634);
-  border: 1px solid rgba(66,224,208,.2);
-  border-radius: 22px;
+  padding:55px 25px;text-align:center;
+  background:linear-gradient(120deg,#103044,#0c2634);
+  border:1px solid rgba(66,224,208,.2);border-radius:22px;
 }
-.cta h2 { font-size: 32px; margin-bottom: 15px; }
-.cta p { color: var(--muted); margin-bottom: 25px; }
+.cta h2 {font-size:32px;margin-bottom:15px}
+.cta p {color:var(--muted);margin-bottom:25px}
 footer {
-  margin-top: 85px;
-  border-top: 1px solid rgba(255,255,255,.08);
-  padding: 30px 0;
-  color: var(--muted);
-  font-size: 13px;
+  margin-top:85px;border-top:1px solid rgba(255,255,255,.08);
+  padding:30px 0;color:var(--muted);font-size:13px;
 }
-.footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+.footer-inner {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.reveal {opacity:0;transform:translateY(25px);transition:.8s ease}
+.reveal.visible {opacity:1;transform:translateY(0)}
 
-.reveal { opacity: 0; transform: translateY(25px); transition: .8s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-@media(max-width: 800px) {
-  .hero { grid-template-columns: 1fr; text-align: center; padding: 65px 0; gap: 25px; }
-  .hero p { margin: auto; }
-  .hero-actions { justify-content: center; }
-  .preview-area { min-height: 470px; }
-  .features, .steps { grid-template-columns: 1fr; }
-  .section-heading h2 { font-size: 29px; }
-  .nav-links { display: none; }
-  .nav-button { padding: 10px 13px; }
+/* ETKILESIMLI KART PENCERESI */
+.modal {
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(1,9,17,.82);
+  backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;
+  transition:opacity .35s,visibility .35s;
 }
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+.modal.open {opacity:1;visibility:visible}
+.modal-panel {
+  width:min(650px,100%);max-height:90vh;overflow-y:auto;
+  position:relative;padding:32px;
+  border:1px solid rgba(66,224,208,.3);
+  border-radius:25px;
+  background:linear-gradient(145deg,#122d3e,#071522);
+  box-shadow:0 0 80px rgba(66,224,208,.13);
+  transform:translateY(35px) scale(.94);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.modal.open .modal-panel {transform:translateY(0) scale(1)}
+.close-modal {
+  position:absolute;right:18px;top:18px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+  color:white;border:1px solid rgba(255,255,255,.12);
+  cursor:pointer;font-size:22px;
+}
+.modal-top {text-align:center;padding:10px 15px 25px}
+.modal-brand {color:var(--turquoise);font-weight:800;letter-spacing:1px}
+.modal-avatar {
+  width:82px;height:82px;border-radius:50%;
+  margin:20px auto 15px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#42e0d0,#167f89);
+  color:#06202a;font-size:28px;font-weight:800;
+  box-shadow:0 0 35px rgba(66,224,208,.23);
+}
+.modal-top h2 {font-size:27px;margin-bottom:7px}
+.modal-top p {color:var(--turquoise);font-size:14px}
+.modal-intro {color:var(--muted);font-size:13px;margin-top:12px}
+.detail-grid {
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.detail-item {
+  display:flex;align-items:center;gap:12px;
+  padding:14px;border-radius:13px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
+  min-width:0;
+  opacity:0;transform:translateY(12px);
+}
+.modal.open .detail-item {animation:detailIn .45s forwards}
+.modal.open .detail-item:nth-child(1){animation-delay:.08s}
+.modal.open .detail-item:nth-child(2){animation-delay:.14s}
+.modal.open .detail-item:nth-child(3){animation-delay:.20s}
+.modal.open .detail-item:nth-child(4){animation-delay:.26s}
+.modal.open .detail-item:nth-child(5){animation-delay:.32s}
+.modal.open .detail-item:nth-child(6){animation-delay:.38s}
+.modal.open .detail-item:nth-child(7){animation-delay:.44s}
+.modal.open .detail-item:nth-child(8){animation-delay:.50s}
+@keyframes detailIn {to{opacity:1;transform:translateY(0)}}
+.detail-icon {
+  width:37px;height:37px;flex:0 0 37px;
+  display:grid;place-items:center;border-radius:10px;
+  background:rgba(66,224,208,.12);font-size:17px;
+}
+.detail-text {min-width:0}
+.detail-label {
+  display:block;color:var(--muted);font-size:11px;margin-bottom:5px;
+}
+.detail-value {
+  display:block;color:white;font-size:13px;
+  font-weight:700;overflow-wrap:anywhere;
+}
+.detail-value:hover {color:var(--turquoise)}
+.modal-actions {display:flex;gap:12px;margin-top:20px}
+.modal-action {
+  flex:1;text-align:center;padding:14px 10px;
+  border-radius:10px;font-size:13px;font-weight:800;
+  background:var(--turquoise);color:#06202a;
+  border:0;cursor:pointer;
+}
+.modal-action.secondary {
+  background:rgba(255,255,255,.07);
+  color:white;border:1px solid rgba(255,255,255,.13);
+}
+.modal-note {
+  text-align:center;color:var(--muted);
+  font-size:11px;line-height:1.6;margin-top:17px;
+}
+@media(max-width:800px) {
+  .hero {grid-template-columns:1fr;text-align:center;padding:65px 0;gap:25px}
+  .hero p {margin:auto}
+  .hero-actions {justify-content:center}
+  .preview-area {min-height:470px}
+  .features,.steps {grid-template-columns:1fr}
+  .section-heading h2 {font-size:29px}
+  .nav-links {display:none}
+  .nav-button {padding:10px 13px}
+}
+@media(max-width:500px) {
+  .modal {padding:10px}
+  .modal-panel {padding:23px 17px;border-radius:20px}
+  .detail-grid {grid-template-columns:1fr}
+  .modal-actions {flex-direction:column}
+  .modal-top h2 {font-size:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -321,95 +326,93 @@ footer {
 </header>
 
 <main>
-  <div class="container">
-    <section class="hero">
-      <div class="hero-text reveal">
-        <div class="eyebrow">YENİ NESİL DİJİTAL KARTVİZİT</div>
-        <h1>Tanışmanın en <span>akıllı</span> yolu.</h1>
-        <p>
-          Kartvizitini dijitale taşı. İletişim bilgilerini, sosyal medya
-          hesaplarını ve profesyonel kimliğini tek dokunuşla paylaş.
-        </p>
-        <div class="hero-actions">
-          <a href="#ornek-kart" class="primary-button">Kartı Keşfet ↗</a>
-          <a href="#ozellikler" class="secondary-button">Daha Fazla Bilgi</a>
-        </div>
+<div class="container">
+  <section class="hero">
+    <div class="hero-text reveal">
+      <div class="eyebrow">YENİ NESİL DİJİTAL KARTVİZİT</div>
+      <h1>Tanışmanın en <span>akıllı</span> yolu.</h1>
+      <p>
+        Kartvizitini dijitale taşı. İletişim bilgilerini, sosyal medya
+        hesaplarını ve profesyonel kimliğini tek dokunuşla paylaş.
+      </p>
+      <div class="hero-actions">
+        <a href="#ornek-kart" class="primary-button">Kartı Keşfet ↗</a>
+        <a href="#ozellikler" class="secondary-button">Daha Fazla Bilgi</a>
       </div>
+    </div>
 
-      <div class="preview-area reveal" id="ornek-kart">
-        <div class="glow"></div>
-        <div class="digital-card">
-          <div class="card-brand">NfcVisit.</div>
-          <div class="avatar">AY</div>
-          <h2 class="card-name">Ahmet Yılmaz</h2>
-          <div class="card-job">İşletme Sahibi · Örnek Kart</div>
-          <div class="card-line"></div>
-          <div class="card-links">
-            <span>☎</span>
-            <span>◉</span>
-            <span>◎</span>
-            <span>✉</span>
-          </div>
-          <a class="save-contact" href="#nasil-calisir">＋ Rehbere Kaydet</a>
+    <div class="preview-area reveal" id="ornek-kart">
+      <div class="glow"></div>
+      <button class="digital-card" id="openCard" aria-label="Ahmet Yılmaz dijital kartvizitini aç">
+        <span class="tap-hint">DOKUN VE KEŞFET ↗</span>
+        <div class="card-brand">NfcVisit.</div>
+        <div class="avatar">AY</div>
+        <h2 class="card-name">Ahmet Yılmaz</h2>
+        <div class="card-job">İşletme Sahibi · Örnek Kart</div>
+        <div class="card-line"></div>
+        <div class="card-links">
+          <span>☎</span><span>◉</span><span>◎</span><span>✉</span>
         </div>
-        <div class="card-caption">DİJİTAL KARTVİZİT ÖN İZLEMESİ</div>
-      </div>
-    </section>
+        <span class="save-contact">＋ Kartviziti İncele</span>
+      </button>
+      <div class="card-caption">DİJİTAL KARTVİZİT ÖN İZLEMESİ</div>
+    </div>
+  </section>
 
-    <section class="content-section" id="ozellikler">
-      <div class="section-heading reveal">
-        <h2>Bir karttan <span>çok daha fazlası.</span></h2>
-        <p>İş bağlantılarını kurmanın modern ve pratik yolu.</p>
-      </div>
-      <div class="features">
-        <article class="feature reveal">
-          <div class="feature-icon">📲</div>
-          <h3>Tek Dokunuşla Paylaş</h3>
-          <p>NFC teknolojisi ve bağlantı üzerinden kartvizitini kolayca paylaş.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-icon">🌐</div>
-          <h3>Tüm Bilgilerin Tek Yerde</h3>
-          <p>Telefon, e-posta ve sosyal medya bağlantılarını tek sayfada buluştur.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="feature-icon">💼</div>
-          <h3>Profesyonel Görünüm</h3>
-          <p>Kendini ve markanı modern bir dijital kartvizitle tanıt.</p>
-        </article>
-      </div>
-    </section>
+  <section class="content-section" id="ozellikler">
+    <div class="section-heading reveal">
+      <h2>Bir karttan <span>çok daha fazlası.</span></h2>
+      <p>İş bağlantılarını kurmanın modern ve pratik yolu.</p>
+    </div>
+    <div class="features">
+      <article class="feature reveal">
+        <div class="feature-icon">📲</div>
+        <h3>Tek Dokunuşla Paylaş</h3>
+        <p>NFC teknolojisi ve bağlantı üzerinden kartvizitini kolayca paylaş.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon">🌐</div>
+        <h3>Tüm Bilgilerin Tek Yerde</h3>
+        <p>Telefon, e-posta ve sosyal medya bağlantılarını tek sayfada buluştur.</p>
+      </article>
+      <article class="feature reveal">
+        <div class="feature-icon">💼</div>
+        <h3>Profesyonel Görünüm</h3>
+        <p>Kendini ve markanı modern bir dijital kartvizitle tanıt.</p>
+      </article>
+    </div>
+  </section>
 
-    <section class="content-section" id="nasil-calisir">
-      <div class="section-heading reveal">
-        <h2>Nasıl <span>çalışır?</span></h2>
-        <p>Dijital dünyada tanışmak artık çok daha kolay.</p>
+  <section class="content-section" id="nasil-calisir">
+    <div class="section-heading reveal">
+      <h2>Nasıl <span>çalışır?</span></h2>
+      <p>Dijital dünyada tanışmak artık çok daha kolay.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3>Kartını Oluştur</h3>
+        <p>İletişim bilgilerini ve sosyal medya hesaplarını belirle.</p>
       </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="step-number">1</div>
-          <h3>Kartını Oluştur</h3>
-          <p>İletişim bilgilerini ve sosyal medya hesaplarını belirle.</p>
-        </div>
-        <div class="step reveal">
-          <div class="step-number">2</div>
-          <h3>Paylaş</h3>
-          <p>NFC kartın veya kişisel bağlantınla bilgilerini paylaş.</p>
-        </div>
-        <div class="step reveal">
-          <div class="step-number">3</div>
-          <h3>Bağlantı Kur</h3>
-          <p>Karşındaki kişi bilgilerine kolayca ulaşsın.</p>
-        </div>
+      <div class="step reveal">
+        <div class="step-number">2</div>
+        <h3>Paylaş</h3>
+        <p>NFC kartın veya kişisel bağlantınla bilgilerini paylaş.</p>
       </div>
-    </section>
+      <div class="step reveal">
+        <div class="step-number">3</div>
+        <h3>Bağlantı Kur</h3>
+        <p>Karşındaki kişi bilgilerine kolayca ulaşsın.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="cta reveal">
-      <h2>Sen de dijital dünyaya geç.</h2>
-      <p>NfcVisit ile tanış, kartvizitini yeniden keşfet.</p>
-      <a href="mailto:info@nfcvisit.com.tr" class="primary-button">İletişime Geç ↗</a>
-    </section>
-  </div>
+  <section class="cta reveal">
+    <h2>Sen de dijital dünyaya geç.</h2>
+    <p>NfcVisit ile tanış, kartvizitini yeniden keşfet.</p>
+    <a href="mailto:info@nfcvisit.com.tr" class="primary-button">İletişime Geç ↗</a>
+  </section>
+</div>
 </main>
 
 <footer>
@@ -419,7 +422,98 @@ footer {
   </div>
 </footer>
 
+<!-- ETKILESIMLI DIJITAL KART -->
+<div class="modal" id="cardModal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <button class="close-modal" id="closeCard" aria-label="Kapat">×</button>
+
+    <div class="modal-top">
+      <div class="modal-brand">NfcVisit.</div>
+      <div class="modal-avatar">AY</div>
+      <h2 id="profileName">Ahmet Yılmaz</h2>
+      <p>İşletme Sahibi</p>
+      <div class="modal-intro">Dijital kartvizitime hoş geldiniz.</div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-item">
+        <div class="detail-icon">☎</div>
+        <div class="detail-text">
+          <span class="detail-label">Telefon</span>
+          <a class="detail-value" href="tel:+905320000000">0532 000 00 00</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">☘</div>
+        <div class="detail-text">
+          <span class="detail-label">WhatsApp</span>
+          <a class="detail-value" href="https://wa.me/905320000000" target="_blank" rel="noopener">Mesaj gönder ↗</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">◎</div>
+        <div class="detail-text">
+          <span class="detail-label">Instagram</span>
+          <a class="detail-value" href="https://instagram.com/" target="_blank" rel="noopener">@ahmetyilmaz ↗</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">in</div>
+        <div class="detail-text">
+          <span class="detail-label">LinkedIn</span>
+          <a class="detail-value" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn profili ↗</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">✉</div>
+        <div class="detail-text">
+          <span class="detail-label">E-posta</span>
+          <a class="detail-value" href="mailto:ahmet@ornek.com">ahmet@ornek.com</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">🌐</div>
+        <div class="detail-text">
+          <span class="detail-label">Web sitesi</span>
+          <a class="detail-value" href="https://example.com" target="_blank" rel="noopener">www.ornek.com ↗</a>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">⌖</div>
+        <div class="detail-text">
+          <span class="detail-label">İş adresi</span>
+          <span class="detail-value">Örnek İş Merkezi, Ankara</span>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-icon">📍</div>
+        <div class="detail-text">
+          <span class="detail-label">Konum</span>
+          <a class="detail-value" href="https://www.google.com/maps/search/?api=1&query=Ankara" target="_blank" rel="noopener">Haritada göster ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <a class="modal-action" href="/ahmet-yilmaz.vcf" download>＋ Rehbere Kaydet</a>
+      <button class="modal-action secondary" id="shareCard">↗ Kartı Paylaş</button>
+    </div>
+    <div class="modal-note">
+      Bu bir örnek kartvizittir. Bilgiler ve bağlantılar demo amaçlıdır.
+      Gerçek kartlarda kişiye özel olarak düzenlenebilir.
+    </div>
+  </div>
+</div>
+
 <script>
+/* Sayfa animasyonları */
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -427,10 +521,70 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, {threshold:0.12});
 
 document.querySelectorAll(".reveal").forEach(element => {
   observer.observe(element);
+});
+
+/* Dijital kart penceresi */
+const modal = document.getElementById("cardModal");
+const openButton = document.getElementById("openCard");
+const closeButton = document.getElementById("closeCard");
+
+function openProfile() {
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+}
+
+function closeProfile() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+  document.body.style.overflow = "";
+  openButton.focus();
+}
+
+openButton.addEventListener("click", openProfile);
+closeButton.addEventListener("click", closeProfile);
+
+modal.addEventListener("click", function(event) {
+  if (event.target === modal) closeProfile();
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && modal.classList.contains("open")) {
+    closeProfile();
+  }
+});
+
+/* Kart paylaşma */
+document.getElementById("shareCard").addEventListener("click", async function() {
+  const shareData = {
+    title:"Ahmet Yılmaz - NfcVisit",
+    text:"Dijital kartvizitimi incele!",
+    url:window.location.href + "#ornek-kart"
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch(error) {
+      if (error.name !== "AbortError") {
+        alert("Paylaşım şu anda yapılamadı.");
+      }
+    }
+  } else if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("Kart bağlantısı kopyalandı!");
+    } catch(error) {
+      alert("Bağlantı kopyalanamadı.");
+    }
+  } else {
+    alert("Kart bağlantısı: " + shareData.url);
+  }
 });
 </script>
 </body>
