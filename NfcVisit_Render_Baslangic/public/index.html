@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="tr">
 <head>
- <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172d35">
 <title>NFC Kartvizit ve Dijital Kartvizit | NfcVisit</title>
@@ -61,6 +60,99 @@ footer{background:#edf0e9;margin-top:70px;padding:38px 0 20px}.footgrid{display:
 @media(max-width:800px){.hero,.twocol{grid-template-columns:1fr}.hero{padding:52px 0;gap:30px}.navlinks{display:none}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.footgrid{grid-template-columns:1fr 1fr}.band{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.grid,.steps,.footgrid{grid-template-columns:1fr}.section{padding:58px 0}.stage{min-height:410px}.band{padding:25px}.copyright{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* NfcVisit AI chat widget */
+#nfc-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:1000;border:0;border-radius:999px;background:#172d35;color:#fff;padding:14px 19px;box-shadow:0 8px 28px #172d3540;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;cursor:pointer}
+#nfc-ai-launcher:hover{background:#24434d;transform:translateY(-2px)}
+#nfc-ai-launcher .nfc-ai-mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#b8d8cf;color:#172d35;font-weight:800}
+#nfc-ai-panel{position:fixed;right:22px;bottom:86px;z-index:1001;width:min(380px,calc(100vw - 28px));height:min(560px,calc(100dvh - 115px));background:#f8f9f5;border:1px solid #dce5df;border-radius:16px;box-shadow:0 18px 60px #10252c35;display:none;flex-direction:column;overflow:hidden}
+#nfc-ai-panel.open{display:flex}
+.nfc-ai-head{background:#172d35;color:#fff;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nfc-ai-brand{display:flex;align-items:center;gap:10px}
+.nfc-ai-avatar{width:38px;height:38px;border-radius:50%;background:#b8d8cf;color:#172d35;display:grid;place-items:center;font-weight:800}
+.nfc-ai-head strong{display:block;font-size:14px}
+.nfc-ai-head small{display:block;color:#c8d8d2;font-size:11px;margin-top:2px}
+#nfc-ai-close{border:0;background:transparent;color:white;font-size:25px;line-height:1;cursor:pointer;padding:4px 7px}
+#nfc-ai-messages{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px}
+.nfc-ai-msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.nfc-ai-msg.bot{align-self:flex-start;background:#e9eee8;color:#20343a;border-bottom-left-radius:4px}
+.nfc-ai-msg.user{align-self:flex-end;background:#172d35;color:#fff;border-bottom-right-radius:4px}
+.nfc-ai-msg.error{background:#fff0ed;color:#8b3328}
+.nfc-ai-compose{border-top:1px solid #e1e6e1;padding:11px;display:flex;gap:8px;background:#fff}
+#nfc-ai-input{flex:1;min-width:0;resize:none;border:1px solid #d7e0da;border-radius:9px;padding:10px 11px;font:13px Arial,system-ui,sans-serif;line-height:1.4;max-height:90px;outline:none;color:#20343a;background:#fff}
+#nfc-ai-input:focus{border-color:#789d91}
+#nfc-ai-send{border:0;border-radius:9px;padding:0 14px;background:#172d35;color:#fff;font-weight:700;cursor:pointer}
+#nfc-ai-send:disabled{opacity:.5;cursor:wait}
+.nfc-ai-footnote{text-align:center;font-size:10px;color:#81908b;padding:0 10px 9px;background:#fff}
+@media(max-width:520px){#nfc-ai-launcher{right:14px;bottom:14px;padding:12px 15px}#nfc-ai-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 94px))}}
+
+
+/* NfcVisit açık/koyu tema */
+:root{
+  color-scheme:light;
+  --ink:#20343a;--muted:#68787a;--paper:#f5f5f0;--white:#fff;
+  --sage:#b8d8cf;--sage-dark:#557e75;--line:#e1e6e1;--deep:#172d35;
+}
+body.dark-theme{
+  color-scheme:dark;
+  --ink:#e7eeeb;--muted:#aab9b4;--paper:#111b1f;--white:#1b292e;
+  --sage:#b8d8cf;--sage-dark:#9bc8b8;--line:#34464b;--deep:#0b171c;
+  background:var(--paper);color:var(--ink);
+}
+body.dark-theme header{background:#111b1feF;border-bottom-color:var(--line)}
+body.dark-theme .logo{color:#e7eeeb}
+body.dark-theme .navlinks{color:#bdcbc6}
+body.dark-theme .top{background:#091419}
+body.dark-theme .strip{background:#172429;border-color:var(--line)}
+body.dark-theme .stripin{color:#c4d1cc}
+body.dark-theme .stage,
+body.dark-theme .sample{background:#1b292e;border-color:#34464b}
+body.dark-theme .stage:before,body.dark-theme .stage:after{border-color:#9bc8b820}
+body.dark-theme .caption{color:#b3c1bb}
+body.dark-theme .copy h2,body.dark-theme .head h2,
+body.dark-theme .sample h3,body.dark-theme .tile h3,
+body.dark-theme .step h3,body.dark-theme .faq summary{color:#e7eeeb}
+body.dark-theme .copy p,body.dark-theme .head p,
+body.dark-theme .sample p,body.dark-theme .tile p,
+body.dark-theme .step p,body.dark-theme .faq details p{color:#aab9b4}
+body.dark-theme .checks li{color:#bdcbc6}
+body.dark-theme .tile,body.dark-theme .step,body.dark-theme .faq details{
+  background:#1b292e;border-color:#34464b
+}
+body.dark-theme section[style*="#eef0e9"]{background:#142126!important}
+body.dark-theme .notice{background:#202d2e;border-color:#3b4a45;color:#b8c5bf}
+body.dark-theme .band{background:#09191f}
+body.dark-theme footer{background:#142126}
+body.dark-theme .footgrid p,body.dark-theme .footgrid a{color:#aab9b4}
+body.dark-theme .copyright{border-color:#34464b;color:#91a39c}
+body.dark-theme .outline{border-color:#536762;color:#e7eeeb}
+body.dark-theme .modalbox{background:#1b292e}
+body.dark-theme .modalbox h2{color:#e7eeeb}
+body.dark-theme .modalbox p{color:#aab9b4}
+body.dark-theme .links a{background:#26383b;border-color:#405653;color:#dce9e2}
+body.dark-theme #nfc-ai-panel{background:#172429;border-color:#34464b}
+body.dark-theme #nfc-ai-messages{background:#172429}
+body.dark-theme .nfc-ai-msg.bot{background:#26383b;color:#e7eeeb}
+body.dark-theme .nfc-ai-compose{background:#1b292e;border-color:#34464b}
+body.dark-theme #nfc-ai-input{background:#111b1f;border-color:#405653;color:#e7eeeb}
+body.dark-theme .nfc-ai-footnote{background:#1b292e;color:#aab9b4}
+#nfc-theme-toggle{
+  position:fixed;left:22px;bottom:22px;z-index:999;
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid #cbd5d0;border-radius:999px;
+  background:#fff;color:#20343a;padding:11px 15px;
+  box-shadow:0 8px 26px #172d3528;font:700 12px Arial,system-ui,sans-serif;
+  cursor:pointer;transition:transform .2s,background .2s
+}
+#nfc-theme-toggle:hover{transform:translateY(-2px)}
+body.dark-theme #nfc-theme-toggle{
+  background:#26383b;color:#e7eeeb;border-color:#526762
+}
+#nfc-theme-toggle .theme-icon{font-size:16px;line-height:1}
+@media(max-width:520px){
+  #nfc-theme-toggle{left:12px;bottom:14px;padding:10px 12px;font-size:11px}
+}
+
 </style>
 
 <script type="application/ld+json">
@@ -204,4 +296,130 @@ stage.addEventListener('click',openModal);stage.addEventListener('keydown',e=>{i
 close.addEventListener('click',closeModal);modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
 </script>
+
+<!-- NfcVisit AI sohbet asistanı -->
+<button id="nfc-ai-launcher" type="button" aria-label="NfcVisit AI sohbetini aç" aria-expanded="false">
+  <span class="nfc-ai-mark">N</span><span>NfcVisit AI</span>
+</button>
+<section id="nfc-ai-panel" aria-label="NfcVisit AI sohbet penceresi" aria-hidden="true">
+  <div class="nfc-ai-head">
+    <div class="nfc-ai-brand">
+      <div class="nfc-ai-avatar">N</div>
+      <div><strong>NfcVisit AI</strong><small>Size yardımcı olmak için burada</small></div>
+    </div>
+    <button id="nfc-ai-close" type="button" aria-label="Sohbeti kapat">×</button>
+  </div>
+  <div id="nfc-ai-messages" aria-live="polite">
+    <div class="nfc-ai-msg bot">Merhaba! Ben NfcVisit AI. NfcVisit, NFC kartvizitlerimiz veya başka konular hakkında bana soru sorabilirsin. 😊</div>
+  </div>
+  <form class="nfc-ai-compose" id="nfc-ai-form">
+    <textarea id="nfc-ai-input" rows="1" maxlength="2000" placeholder="Mesajını yaz..." aria-label="Mesajın"></textarea>
+    <button id="nfc-ai-send" type="submit">Gönder</button>
+  </form>
+  <div class="nfc-ai-footnote">Yanıtlar yapay zekâ tarafından oluşturulur.</div>
+</section>
+<script>
+(() => {
+  const API_URL = "https://nfcvisit-ai.onrender.com/api/chat";
+  const launcher = document.getElementById("nfc-ai-launcher");
+  const panel = document.getElementById("nfc-ai-panel");
+  const closeButton = document.getElementById("nfc-ai-close");
+  const form = document.getElementById("nfc-ai-form");
+  const input = document.getElementById("nfc-ai-input");
+  const sendButton = document.getElementById("nfc-ai-send");
+  const messages = document.getElementById("nfc-ai-messages");
+
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    launcher.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+  }
+  function addMessage(text, type) {
+    const item = document.createElement("div");
+    item.className = "nfc-ai-msg " + type;
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+    return item;
+  }
+
+  launcher.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  closeButton.addEventListener("click", () => setOpen(false));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || sendButton.disabled) return;
+
+    addMessage(message, "user");
+    input.value = "";
+    input.style.height = "auto";
+    sendButton.disabled = true;
+    const waiting = addMessage("Yanıt hazırlanıyor...", "bot");
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Şu anda yanıt alınamadı.");
+      waiting.textContent = data.answer || "Şu anda yanıt oluşturamadım.";
+    } catch (error) {
+      waiting.classList.add("error");
+      waiting.textContent = error.message || "Bağlantı kurulamadı. Lütfen biraz sonra tekrar dene.";
+    } finally {
+      sendButton.disabled = false;
+      input.focus();
+      messages.scrollTop = messages.scrollHeight;
+    }
+  });
+
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 90) + "px";
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+})();
+</script>
+
+
+<!-- Sol alt köşe açık/koyu tema kontrolü -->
+<button id="nfc-theme-toggle" type="button" aria-label="Koyu temaya geç" aria-pressed="false">
+  <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Koyu tema</span>
+</button>
+<script>
+(() => {
+  const button = document.getElementById("nfc-theme-toggle");
+  if (!button) return;
+  const savedTheme = (() => {
+    try { return localStorage.getItem("nfcvisit-theme"); }
+    catch (_) { return null; }
+  })();
+
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    document.body.classList.toggle("dark-theme", dark);
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Açık temaya geç" : "Koyu temaya geç");
+    button.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+    button.querySelector(".theme-label").textContent = dark ? "Açık tema" : "Koyu tema";
+  }
+
+  applyTheme(savedTheme === "dark" ? "dark" : "light");
+  button.addEventListener("click", () => {
+    const next = document.body.classList.contains("dark-theme") ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("nfcvisit-theme", next); } catch (_) {}
+  });
+})();
+</script>
+
 </body></html>
