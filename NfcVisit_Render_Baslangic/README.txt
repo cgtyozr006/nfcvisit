@@ -1,12 +1,16 @@
-NFCVISIT - RENDER BAŞLANGIÇ DOSYALARI
+NfcVisit AI - Render backend
 
-Render'da New > Static Site seçip bu projeyi içeren GitHub deposunu bağlayın.
-Build Command: boş
-Publish Directory: public
+Render Web Service settings:
+- Runtime: Node
+- Root Directory: NfcVisit_AI_Backend
+- Build Command: npm install
+- Start Command: npm start
 
-Yayınlandıktan sonra Settings > Custom Domains bölümüne nfcvisit.com.tr
-ve www.nfcvisit.com.tr ekleyin. Render'ın verdiği DNS kayıtlarını Natro'da
-uygulayın.
+Render Environment Variables:
+- OPENAI_API_KEY = your secret API key (never commit it to GitHub)
+- OPENAI_MODEL = gpt-4.1-mini (optional)
 
-Bu ilk sürümde ana sayfa ve Çağatay Yağmur kurucu kartviziti vardır.
-Müşteri yönetim paneli ve veritabanı henüz dahil değildir.
+Health check: /health
+Chat endpoint: POST /api/chat
+JSON body: {"message":"Merhaba"}
+Response: {"answer":"..."}
