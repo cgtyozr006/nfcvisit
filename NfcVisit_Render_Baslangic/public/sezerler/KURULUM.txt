@@ -1,0 +1,20 @@
+SEZERLER NAKLIYAT - NFC DIJITAL KARTVIZIT
+
+YAYINA ALMA
+1) Bu klasoru NfcVisit_Render_Baslangic/public/ altina sezerler/ adiyla yukleyin.
+2) GitHub'a commit/push yapin. Render otomatik deploy edecektir.
+3) Sayfa adresi: https://www.nfcvisit.com.tr/sezerler/metehan.html
+
+DOSYALAR
+- metehan.html: Dijital kartvizit sayfasi
+- sezerler-nakliyat.jpg: Musterinin gonderdigi tasarim/gorsel
+- metehan-sezer.vcf: Rehbere kaydetme dosyasi
+
+BAGLANTILAR
+- Telefon: tel:+905010214855
+- WhatsApp: https://wa.me/905010214855 (hazir mesajli)
+- NfcVisit tanitim etiketi: https://www.nfcvisit.com.tr
+
+NOT
+Kartvizitin son URL'si yayina alindiktan sonra NFC karta bu URL kodlanmalidir.
+Musterinin baski tasarimi ayri dosyadir; bu paket web NFC sayfasidir.
